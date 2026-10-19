@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Портфолио моушн-дизайнера Артёма Рикуна: ролики, 3D-кампания, исследование формы, стек и контакты.">
+<meta name="description" content="Портфолио моушн-дизайнера Артёма Рикуна: 3D-ролик «Чистая Линия», рекламные ролики, исследования, стек и контакты.">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Артём Рикун — моушн-дизайн</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +77,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
 .nav { margin-left: auto; display: flex; gap: 6px; }
 .nav a { text-decoration: none; font-size: var(--t-sm); font-weight: 500; padding: 6px 14px; border-radius: 999px; color: var(--ink-2); transition: color .2s, background .2s; }
 .nav a:hover { color: var(--ink); background: var(--ice-2); }
-@media (max-width: 420px) { .nav a { padding: 6px 9px; } .mark span { display: none; } }
+@media (max-width: 420px) { .nav { gap: 0; min-width: 0; } .nav a { padding: 6px 7px; font-size: .8125rem; } .mark span { display: none; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; }
@@ -226,6 +226,53 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
 .peek video, .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .peek [hidden] { display: none; }
 
+/* ---------- research: PDF viewer ---------- */
+.more { display: inline-flex; width: fit-content; gap: 8px; font-weight: 600; color: var(--cobalt); text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; transition: gap .3s var(--ease); }
+.more:hover { gap: 14px; }
+.pdf-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.pdf-doc {
+  display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; color: inherit; font: inherit;
+  transition: border-color .25s, box-shadow .25s, transform .4s var(--ease);
+}
+.pdf-doc img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 10px; background: var(--line); }
+.pdf-doc b { display: block; font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; line-height: .95; margin-bottom: 6px; }
+.pdf-doc span span { color: var(--ink-2); font-size: var(--t-sm); }
+.pdf-doc:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+.pdf-doc[aria-selected="true"] { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+@media (max-width: 700px) { .pdf-docs { grid-template-columns: 1fr; } .pdf-doc { grid-template-columns: 108px minmax(0, 1fr); } }
+.pdf-viewer { display: grid; gap: 10px; }
+.pdf-stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); touch-action: pan-y; box-shadow: 0 30px 60px -40px var(--shadow); }
+.pdf-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .35s, transform .55s var(--ease); }
+.pdf-stage img.out-l { opacity: 0; transform: translateX(-4%); }
+.pdf-stage img.out-r { opacity: 0; transform: translateX(4%); }
+.pdf-nav {
+  position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; border: 0; cursor: pointer; z-index: 2;
+  background: var(--cobalt); box-shadow: 0 10px 24px -12px var(--shadow); transition: transform .3s var(--ease), opacity .2s;
+}
+.pdf-nav::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border: solid var(--frost); border-width: 2px 2px 0 0; }
+.pdf-nav.prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.pdf-nav.next::before { transform: translate(-70%, -50%) rotate(45deg); }
+.pdf-nav:hover { transform: scale(1.1); }
+.pdf-nav:disabled { opacity: .2; cursor: default; transform: none; }
+.pdf-nav.prev { left: 14px; } .pdf-nav.next { right: 14px; }
+@media (max-width: 520px) { .pdf-nav { width: 36px; height: 36px; margin-top: -18px; } .pdf-nav.prev { left: 6px; } .pdf-nav.next { right: 6px; } }
+.pdf-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding-inline: 4px; }
+.pdf-bar #slideName { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 1.35rem; line-height: 1; }
+.pdf-bar .mono { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pdf-bar a { color: var(--cobalt); }
+.pdf-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scroll-behavior: smooth; scrollbar-width: thin; }
+.pdf-thumbs button { flex: 0 0 auto; width: 116px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--line); cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s, transform .3s var(--ease); }
+.pdf-thumbs button img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.pdf-thumbs button:hover { opacity: 1; transform: translateY(-2px); }
+.pdf-thumbs button[aria-current="true"] { border-color: var(--cobalt); opacity: 1; }
+.pdf-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; margin-top: 24px; }
+.pdf-notes h4 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; line-height: 1; margin: 0 0 10px; }
+.pdf-notes p { color: var(--ink-2); max-width: 60ch; }
+.pdf-notes ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.pdf-notes ol li::marker { color: var(--cobalt); font-weight: 600; }
+@media (max-width: 760px) { .pdf-notes { grid-template-columns: 1fr; } }
+
 /* ---------- stack orbit ---------- */
 .stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 @media (max-width: 900px) { .stack { grid-template-columns: 1fr; } }
@@ -288,6 +335,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
     <a class="mark" href="#top"><i aria-hidden="true"></i><span>Артём Рикун</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#works">Работы</a>
+      <a href="#research">Исследования</a>
       <a href="#stack">Стек</a>
       <a href="#contact">Контакты</a>
     </nav>
@@ -316,81 +364,38 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
     <div class="wrap">
       <div class="sec-head">
         <h2>Работы<sup>04</sup></h2>
-        <p>Нажмите на строку, чтобы открыть проект. Два ролика, 3D-кампания и исследование формы.</p>
+        <p>Нажмите на строку, чтобы открыть проект. Три ролика и исследование формы.</p>
       </div>
 
       <div class="index" id="index">
 
-        <article class="case open" data-peek="v:media/avito-preview.mp4">
-          <h3><button class="row" id="r1" type="button" aria-expanded="true" aria-controls="b1">
-            <span class="idx mono">01</span><span class="ttl">Авито</span><span class="kind">2D-моушн · рекламный ролик</span><span class="len mono">Видео 0:33</span><span class="tog" aria-hidden="true"></span>
-          </button></h3>
-          <div class="body" id="b1" role="region" aria-labelledby="r1"><div class="inner"><div class="content">
-            <div class="v-grid">
-              <figure class="screen"><video id="v1" src="media/avito.mp4" poster="media/avito.jpg" controls playsinline preload="metadata"></video></figure>
-              <div class="c-text">
-                <p class="lead">Ролик о рекомендациях Авито: логотип собирается из кругов, кинетический текст перечисляет категории, карточки объявлений раскрываются веером и ведут к схеме «похожих» предложений.</p>
-                <dl class="specs">
-                  <div><dt>Кадр</dt><dd>1280 × 720</dd></div>
-                  <div><dt>Частота</dt><dd>23,976 fps</dd></div>
-                  <div><dt>Длительность</dt><dd>0:33</dd></div>
-                  <div><dt>Звук</dt><dd>Есть</dd></div>
-                </dl>
-                <div>
-                  <p class="chap-h">Сцены · нажмите, чтобы перейти</p>
-                  <ol class="chapters" data-video="v1">
-                    <li><button type="button" data-t="0"><span class="mono">0:00</span>Сборка логотипа</button></li>
-                    <li><button type="button" data-t="6"><span class="mono">0:06</span>«Приобрести транспорт, услуги…»</button></li>
-                    <li><button type="button" data-t="12"><span class="mono">0:12</span>«На Авито вы найдёте больше»</button></li>
-                    <li><button type="button" data-t="15"><span class="mono">0:15</span>Карточка объявления и веер</button></li>
-                    <li><button type="button" data-t="26"><span class="mono">0:26</span>Схема рекомендаций</button></li>
-                    <li><button type="button" data-t="30"><span class="mono">0:30</span>Финальный логотип</button></li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-          </div></div></div>
-        </article>
-
-        <article class="case" data-peek="v:media/fitness-preview.mp4">
-          <h3><button class="row" id="r2" type="button" aria-expanded="false" aria-controls="b2">
-            <span class="idx mono">02</span><span class="ttl">Фитнес-приложение</span><span class="kind">UI-анимация · промо приложения</span><span class="len mono">Видео 0:49</span><span class="tog" aria-hidden="true"></span>
-          </button></h3>
-          <div class="body" id="b2" role="region" aria-labelledby="r2"><div class="inner"><div class="content">
-            <div class="v-grid">
-              <figure class="screen"><video id="v2" src="media/fitness.mp4" poster="media/fitness.jpg" controls playsinline preload="metadata"></video></figure>
-              <div class="c-text">
-                <p class="lead">Промо мобильного приложения фитнес-клуба. Телефон проходит через день пользователя: утро, зал, работа, дом. Затем показаны экраны приложения: главная, чат-помощник и выбор тарифа.</p>
-                <dl class="specs">
-                  <div><dt>Кадр</dt><dd>1280 × 720</dd></div>
-                  <div><dt>Частота</dt><dd>25 fps</dd></div>
-                  <div><dt>Длительность</dt><dd>0:49</dd></div>
-                  <div><dt>Звук</dt><dd>Есть</dd></div>
-                </dl>
-                <div>
-                  <p class="chap-h">Сцены · нажмите, чтобы перейти</p>
-                  <ol class="chapters" data-video="v2">
-                    <li><button type="button" data-t="0"><span class="mono">0:00</span>Утро, экран блокировки</button></li>
-                    <li><button type="button" data-t="3"><span class="mono">0:03</span>Зал</button></li>
-                    <li><button type="button" data-t="6"><span class="mono">0:06</span>Работа</button></li>
-                    <li><button type="button" data-t="12"><span class="mono">0:12</span>Дом</button></li>
-                    <li><button type="button" data-t="15"><span class="mono">0:15</span>Главный экран приложения</button></li>
-                    <li><button type="button" data-t="24"><span class="mono">0:24</span>Чат-помощник</button></li>
-                    <li><button type="button" data-t="38"><span class="mono">0:38</span>Тарифы Light и Smart</button></li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-          </div></div></div>
-        </article>
-
-        <article class="case" data-peek="i:media/cl-render-1.jpg">
-          <h3><button class="row" id="r3" type="button" aria-expanded="false" aria-controls="b3">
-            <span class="idx mono">03</span><span class="ttl">«Чистая Линия»</span><span class="kind">3D · рекламная кампания мороженого</span><span class="len mono">3D-кейс</span><span class="tog" aria-hidden="true"></span>
+        <article class="case open" data-peek="v:media/cl-preview.mp4">
+          <h3><button class="row" id="r3" type="button" aria-expanded="true" aria-controls="b3">
+            <span class="idx mono">01</span><span class="ttl">«Чистая Линия»</span><span class="kind">3D · сайт и реклама мороженого</span><span class="len mono">Видео 0:31</span><span class="tog" aria-hidden="true"></span>
           </button></h3>
           <div class="body" id="b3" role="region" aria-labelledby="r3"><div class="inner"><div class="content">
+            <div class="v-grid">
+              <figure class="screen"><video id="v0" src="media/chistaya-liniya.mp4" poster="media/cl-video.jpg" controls playsinline preload="metadata"></video></figure>
+              <div class="c-text">
+                <p class="lead">Главный результат проекта — демонстрационный ролик сайта бренда: первый экран со сценой фабрики, слайд с фургоном доставки и блок преимуществ с анимированными 3D-иконками.</p>
+                <dl class="specs">
+                  <div><dt>Кадр</dt><dd>1280 × 720</dd></div>
+                  <div><dt>Частота</dt><dd>30 fps</dd></div>
+                  <div><dt>Длительность</dt><dd>0:31</dd></div>
+                  <div><dt>Звук</dt><dd>Есть</dd></div>
+                </dl>
+                <div>
+                  <p class="chap-h">Сцены · нажмите, чтобы перейти</p>
+                  <ol class="chapters" data-video="v0">
+                    <li><button type="button" data-t="0"><span class="mono">0:00</span>Первый экран: «Алгоритм идеального вкуса»</button></li>
+                    <li><button type="button" data-t="8"><span class="mono">0:08</span>Слайд с фургоном: «Маршрут идеального вкуса»</button></li>
+                    <li><button type="button" data-t="21"><span class="mono">0:21</span>Преимущества с 3D-иконками</button></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
             <div class="split">
-              <p class="lead" style="font-size:var(--t-lg);line-height:1.5">Рекламные материалы для бренда натурального мороженого «Чистая Линия»: две 3D-сцены (фабрика и фургон доставки), баннеры, три анимированные 3D-иконки, постер А4 и мокап сайта. Семестровый проект по дисциплине «Дизайн цифрового контента», МИЭТ, 2026.</p>
+              <p class="lead" style="font-size:var(--t-lg);line-height:1.5">Кроме ролика, в кампанию вошли две 3D-сцены (фабрика и фургон доставки), баннеры, три анимированные 3D-иконки, постер А4 и мокап сайта для бренда натурального мороженого «Чистая Линия». Семестровый проект по дисциплине «Дизайн цифрового контента», МИЭТ, 2026.</p>
               <div class="block">
                 <p class="chap-h" style="margin:0">Палитра проекта</p>
                 <div class="swatches">
@@ -452,6 +457,70 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
                 </div>
               </div>
             </div>
+            <a class="more" href="#research" data-doc="cl">Листать отчёт по проекту целиком →</a>
+          </div></div></div>
+        </article>
+
+        <article class="case" data-peek="v:media/avito-preview.mp4">
+          <h3><button class="row" id="r1" type="button" aria-expanded="false" aria-controls="b1">
+            <span class="idx mono">02</span><span class="ttl">Авито</span><span class="kind">2D-моушн · рекламный ролик</span><span class="len mono">Видео 0:33</span><span class="tog" aria-hidden="true"></span>
+          </button></h3>
+          <div class="body" id="b1" role="region" aria-labelledby="r1"><div class="inner"><div class="content">
+            <div class="v-grid">
+              <figure class="screen"><video id="v1" src="media/avito.mp4" poster="media/avito.jpg" controls playsinline preload="metadata"></video></figure>
+              <div class="c-text">
+                <p class="lead">Ролик о рекомендациях Авито: логотип собирается из кругов, кинетический текст перечисляет категории, карточки объявлений раскрываются веером и ведут к схеме «похожих» предложений.</p>
+                <dl class="specs">
+                  <div><dt>Кадр</dt><dd>1280 × 720</dd></div>
+                  <div><dt>Частота</dt><dd>23,976 fps</dd></div>
+                  <div><dt>Длительность</dt><dd>0:33</dd></div>
+                  <div><dt>Звук</dt><dd>Есть</dd></div>
+                </dl>
+                <div>
+                  <p class="chap-h">Сцены · нажмите, чтобы перейти</p>
+                  <ol class="chapters" data-video="v1">
+                    <li><button type="button" data-t="0"><span class="mono">0:00</span>Сборка логотипа</button></li>
+                    <li><button type="button" data-t="6"><span class="mono">0:06</span>«Приобрести транспорт, услуги…»</button></li>
+                    <li><button type="button" data-t="12"><span class="mono">0:12</span>«На Авито вы найдёте больше»</button></li>
+                    <li><button type="button" data-t="15"><span class="mono">0:15</span>Карточка объявления и веер</button></li>
+                    <li><button type="button" data-t="26"><span class="mono">0:26</span>Схема рекомендаций</button></li>
+                    <li><button type="button" data-t="30"><span class="mono">0:30</span>Финальный логотип</button></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="case" data-peek="v:media/fitness-preview.mp4">
+          <h3><button class="row" id="r2" type="button" aria-expanded="false" aria-controls="b2">
+            <span class="idx mono">03</span><span class="ttl">Фитнес-приложение</span><span class="kind">UI-анимация · промо приложения</span><span class="len mono">Видео 0:49</span><span class="tog" aria-hidden="true"></span>
+          </button></h3>
+          <div class="body" id="b2" role="region" aria-labelledby="r2"><div class="inner"><div class="content">
+            <div class="v-grid">
+              <figure class="screen"><video id="v2" src="media/fitness.mp4" poster="media/fitness.jpg" controls playsinline preload="metadata"></video></figure>
+              <div class="c-text">
+                <p class="lead">Промо мобильного приложения фитнес-клуба. Телефон проходит через день пользователя: утро, зал, работа, дом. Затем показаны экраны приложения: главная, чат-помощник и выбор тарифа.</p>
+                <dl class="specs">
+                  <div><dt>Кадр</dt><dd>1280 × 720</dd></div>
+                  <div><dt>Частота</dt><dd>25 fps</dd></div>
+                  <div><dt>Длительность</dt><dd>0:49</dd></div>
+                  <div><dt>Звук</dt><dd>Есть</dd></div>
+                </dl>
+                <div>
+                  <p class="chap-h">Сцены · нажмите, чтобы перейти</p>
+                  <ol class="chapters" data-video="v2">
+                    <li><button type="button" data-t="0"><span class="mono">0:00</span>Утро, экран блокировки</button></li>
+                    <li><button type="button" data-t="3"><span class="mono">0:03</span>Зал</button></li>
+                    <li><button type="button" data-t="6"><span class="mono">0:06</span>Работа</button></li>
+                    <li><button type="button" data-t="12"><span class="mono">0:12</span>Дом</button></li>
+                    <li><button type="button" data-t="15"><span class="mono">0:15</span>Главный экран приложения</button></li>
+                    <li><button type="button" data-t="24"><span class="mono">0:24</span>Чат-помощник</button></li>
+                    <li><button type="button" data-t="38"><span class="mono">0:38</span>Тарифы Light и Smart</button></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
           </div></div></div>
         </article>
 
@@ -471,10 +540,31 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
               <figure><div class="tile"><img src="media/nf-idea.jpg" alt="Эскиз знака-граната: контур, построение окружностями и чёрный силуэт" loading="lazy"></div><figcaption class="cap">Эскиз знака: от контура к силуэту</figcaption></figure>
               <figure><div class="tile"><img src="media/nf-mockup.jpg" alt="Паттерн из гранатов на флаконе, ткани и пакете" loading="lazy"></div><figcaption class="cap">Паттерн на мокапах</figcaption></figure>
             </div>
+            <a class="more" href="#research" data-doc="nf">Листать исследование целиком →</a>
           </div></div></div>
         </article>
 
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="research" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Исследования<sup>02</sup></h2>
+        <p>Исследование и отчёт целиком, слайд за слайдом. Листайте стрелками, свайпом или по миниатюрам.</p>
+      </div>
+      <div class="pdf-docs" role="tablist" aria-label="Документы" id="docs"></div>
+      <div class="pdf-viewer">
+        <div class="pdf-stage" id="stage" tabindex="0" aria-roledescription="слайды" aria-label="Просмотр презентации">
+          <img id="slide" src="media/pdf-nf/01.jpg" alt="">
+          <button class="pdf-nav prev" type="button" id="prev" aria-label="Предыдущий слайд"></button>
+          <button class="pdf-nav next" type="button" id="next" aria-label="Следующий слайд"></button>
+        </div>
+        <div class="pdf-bar"><span id="slideName">Титул</span><span class="mono"><span id="cnt">01 / 20</span> · <a id="pdfLink" href="media/formoobrazovanie-v-prirode.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a></span></div>
+        <div class="pdf-thumbs" id="thumbs" aria-label="Миниатюры слайдов"></div>
+      </div>
+      <div class="pdf-notes" id="notes"></div>
     </div>
   </section>
 
@@ -674,6 +764,71 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
     tabs.appendChild(b);
   });
   [...tabs.children].forEach((b, j) => { b.setAttribute("aria-selected", j === 0); b.tabIndex = j === 0 ? 0 : -1; });
+
+  /* ---------- исследования: просмотр PDF ---------- */
+  const docs = {
+    nf: {
+      title: "Форма в природе", meta: "Исследование · ИТД-12 · 2025", dir: "pdf-nf", pdf: "media/formoobrazovanie-v-prirode.pdf",
+      pages: ["Титул", "Цель и задачи", "Бренды: упаковка чая", "Бренды: упаковка чая", "Постельное бельё", "Постельное бельё", "Обои", "Обои", "Ткани", "Ткани", "Знаки", "Обмер знака Air China", "Осевая симметрия", "Лучевая симметрия", "Ветвление", "Спиралевидная форма", "Квазисимметрия", "Эскиз идеи", "Мокап", "Литература"],
+      notes: `<div><h4>Выявление закономерностей и принципов формообразования в природе</h4><p>Цель — изучить принципы формообразования в природе и применить их в дизайне. Итог работы — знак-гранат и паттерн на его основе.</p></div>
+              <div><h4>Задачи</h4><ol><li>Исследование примеров на рынке</li><li>Измерение знака</li><li>Исследование принципов формообразования</li><li>Разработка эскиза идеи</li></ol></div>`,
+    },
+    cl: {
+      title: "«Чистая Линия»: отчёт", meta: "Семестровый отчёт · ИТД-22 · 2026", dir: "pdf-cl", pdf: "media/chistaya-liniya-otchet.pdf",
+      pages: ["Титул", "Цель и о компании", "Состав проекта", "Палитра и шрифт", "Концепт-арт", "Блокинг сцен", "Сетка", "Шейдинг · сцена 1", "Шейдинг · сцена 2", "Рендер · сцена 1", "Рендер · сцена 2", "Баннер 1", "Баннер 2", "Мокап сайта", "Эскизы 3D-иконок", "Сетка 3D-иконок", "3D-иконки", "Постер"],
+      notes: `<div><h4>Дизайн цифрового контента</h4><p>Семестровый отчёт: рекламная продукция для бренда натурального мороженого «Чистая Линия». Весь путь от концепта и блокинга до рендера, баннеров, иконок и постера.</p></div>
+              <div><h4>Состав проекта</h4><ol><li>Демонстрационный ролик</li><li>2 цикличные gif-анимации</li><li>3 анимированные 3D-иконки</li><li>Постер формата А4</li></ol></div>`,
+    },
+  };
+  const docBox = $("docs"), slide = $("slide"), thumbs = $("thumbs"), cnt = $("cnt"), slideName = $("slideName"), prevB = $("prev"), nextB = $("next");
+  let curDoc = "nf", idx = 0;
+  const pad = (n) => String(n).padStart(2, "0");
+  Object.entries(docs).forEach(([key, d]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pdf-doc"; b.setAttribute("role", "tab"); b.dataset.key = key;
+    b.innerHTML = `<img src="media/${d.dir}/t01.jpg" alt=""><span><b>${d.title}</b><span>${d.meta} · ${d.pages.length} слайдов</span></span>`;
+    b.addEventListener("click", () => openDoc(key));
+    docBox.appendChild(b);
+  });
+  function openDoc(key) {
+    curDoc = key; idx = 0;
+    const d = docs[key];
+    docBox.querySelectorAll(".pdf-doc").forEach((b) => b.setAttribute("aria-selected", b.dataset.key === key));
+    thumbs.innerHTML = d.pages.map((p, i) => `<button type="button" aria-label="Слайд ${i + 1}: ${p}"><img src="media/${d.dir}/t${pad(i + 1)}.jpg" alt="" loading="lazy"></button>`).join("");
+    [...thumbs.children].forEach((b, i) => b.addEventListener("click", () => go(i)));
+    $("pdfLink").href = d.pdf;
+    $("notes").innerHTML = d.notes;
+    go(0, true);
+  }
+  function go(i, instant) {
+    const d = docs[curDoc], n = d.pages.length;
+    if (i < 0 || i >= n) return;
+    const dir = i >= idx ? 1 : -1;
+    idx = i;
+    const src = `media/${d.dir}/${pad(i + 1)}.jpg`, pre = new Image();
+    if (!instant) slide.classList.add(dir > 0 ? "out-l" : "out-r");
+    pre.onload = pre.onerror = () => setTimeout(() => {
+      slide.src = src; slide.alt = `${d.title}, слайд ${i + 1}: ${d.pages[i]}`;
+      slide.classList.remove("out-l", "out-r");
+    }, instant ? 0 : 160);
+    pre.src = src;
+    [i - 1, i + 1].forEach((k) => { if (k >= 0 && k < n) new Image().src = `media/${d.dir}/${pad(k + 1)}.jpg`; });
+    cnt.textContent = `${pad(i + 1)} / ${pad(n)}`;
+    slideName.textContent = d.pages[i];
+    prevB.disabled = i === 0; nextB.disabled = i === n - 1;
+    [...thumbs.children].forEach((b, k) => b.setAttribute("aria-current", k === i));
+    const t = thumbs.children[i];
+    if (t) thumbs.scrollTo({ left: t.offsetLeft - thumbs.clientWidth / 2 + t.clientWidth / 2 });
+  }
+  prevB.addEventListener("click", () => go(idx - 1));
+  nextB.addEventListener("click", () => go(idx + 1));
+  const stageEl = $("stage");
+  stageEl.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
+  let sx = null;
+  stageEl.addEventListener("pointerdown", (e) => { if (e.target.closest(".pdf-nav")) return; sx = e.clientX; });
+  stageEl.addEventListener("pointerup", (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); });
+  openDoc("nf");
+  document.querySelectorAll("[data-doc]").forEach((a) => a.addEventListener("click", () => openDoc(a.dataset.doc)));
 
   /* ---------- стек: орбита ---------- */
   const tools = [
