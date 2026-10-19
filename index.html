@@ -280,10 +280,6 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--on-band); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
-}
 </style>
 </head>
 <body>
@@ -536,7 +532,6 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const root = document.documentElement;
 
@@ -598,7 +593,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
   hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); cur.tx = (e.clientX - r.left) / r.width; cur.ty = (e.clientY - r.top) / r.height; });
   let heroOn = true;
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(hero);
-  if (!reduce) { const loop = (t) => { if (heroOn) draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  { const loop = (t) => { if (heroOn) draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 
   /* ---------- works: аккордеон ---------- */
   const cases = [...document.querySelectorAll(".case")];
@@ -610,7 +605,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
   cases.forEach((c) => c.querySelector(".row").addEventListener("click", () => {
     const willOpen = !c.classList.contains("open");
     setOpen(c, willOpen);
-    if (willOpen) { hidePeek(); setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 120); }
+    if (willOpen) { hidePeek(); setTimeout(() => { const r = c.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120); }
   }));
   document.querySelectorAll(".case").forEach((c) => (c.style.scrollMarginTop = "64px"));
 
@@ -634,7 +629,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; text-tr
     peek.style.transform = `translate3d(${px + 28}px, ${py - 90}px, 0) rotate(${tilt}deg) scale(${peekOn ? 1 : .6})`;
     raf = (peekOn || Math.abs(dx) > .5) ? requestAnimationFrame(tickPeek) : 0;
   };
-  if (fine && !reduce) cases.forEach((c) => {
+  if (fine) cases.forEach((c) => {
     const row = c.querySelector(".row"), [kind, src] = c.dataset.peek.split(/:(.+)/);
     row.addEventListener("pointerenter", (e) => {
       if (c.classList.contains("open")) return;
